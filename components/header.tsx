@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react'
 import { Button } from '@/components/ui/button'
 import { UserMenu } from '@/components/user-menu'
 import { RandomizerDialog } from '@/components/randomizer-dialog'
-import { Menu, X, Users, Gamepad2, BarChart3 } from 'lucide-react'
+import { Menu, X, Users, Gamepad2, BarChart3, Trophy } from 'lucide-react'
 
 export default function Header() {
   const { data: session, status } = useSession()
@@ -41,6 +41,10 @@ export default function Header() {
               <Link href="/statistics" className="hover:text-primary flex items-center gap-1.5">
                 <BarChart3 className="h-4 w-4" />
                 Statistics
+              </Link>
+              <Link href="/league" className="hover:text-primary flex items-center gap-1.5">
+                <Trophy className="h-4 w-4" />
+                League
               </Link>
               {mounted && <RandomizerDialog />}
             </nav>
@@ -108,6 +112,10 @@ export default function Header() {
               <Link href="/statistics" className="hover:text-primary py-2 flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
                 <BarChart3 className="h-4 w-4" />
                 Statistics
+              </Link>
+              <Link href="/league" className="hover:text-primary py-2 flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
+                <Trophy className="h-4 w-4" />
+                League
               </Link>
               {mounted && (
                 <div className="py-2">
