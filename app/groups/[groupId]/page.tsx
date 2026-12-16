@@ -120,7 +120,12 @@ export default async function GroupPage({ params }: { params: Promise<{ groupId:
         </div>
         
         <section>
-            <h2 className="text-xl font-semibold mb-4">Leaderboard</h2>
+            <div className="flex items-center justify-between gap-4 mb-4">
+              <h2 className="text-xl font-semibold">Leaderboard</h2>
+              <Link href={`/league?groups=${group.id}`} className="text-sm font-medium text-primary hover:underline">
+                Detailed standings
+              </Link>
+            </div>
             <LeaderboardTable data={leaderboardData} />
         </section>
 
